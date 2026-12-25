@@ -30,22 +30,23 @@ Always retrieve the current branch before committing:
 git rev-parse --abbrev-ref HEAD
 ```
 
-Then **show the branch name to the user and get explicit confirmation before committing** — every time, without exception.
+Ask the user for confirmation only when the branch is protected or could not be retrieved. On any other branch (a topic branch), commit without asking about the branch.
 
 Use the following decision tree. If you encounter any situation not covered here, **warn the user and ask for confirmation** — never proceed automatically.
 
 ```
-Could not retrieve the branch? (command failed / unexpected value)
+Could not retrieve the branch? (command failed / unexpected value such as `HEAD`)
 └── Warn the user and ask how to proceed
 
-Show the current branch and ask the user whether to commit on it
-│   (If it matches `^((main|master|develop|beta)$|releases?/)` — state explicitly
-│    in the question that this is a protected branch)
+Branch matches `^((main|master|develop|beta)$|releases?/)` ? (protected branch)
+├── Yes → Show the branch name, state that it is protected,
+│         and ask the user whether to commit on it
+│         ├── User does not confirm → Do NOT commit
+│         │                           Ask which branch to use instead
+│         └── User confirms → Commit following all guidelines in this document
 │
-├── User does not confirm → Do NOT commit
-│                           Ask which branch to use instead
-│
-└── User confirms → Branch matches `^[A-Z]+-[0-9]+/` ? (e.g., PROJECT-1234/impl-feature)
+└── No (topic branch) → Do not ask for confirmation
+    Branch matches `^[A-Z]+-[0-9]+/` ? (e.g., PROJECT-1234/impl-feature)
     ├── Yes → Prefix message with the issue key
     │         Format : "<KEY> <message>"
     │         Example: "PROJECT-1234 implement new feature"
