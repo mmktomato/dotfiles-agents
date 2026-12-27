@@ -52,7 +52,6 @@ When a comment is necessary, follow these rules.
 
 # Git Commits
 
-Git commits are only permitted when the user explicitly instructs you to commit.
 You **MUST** use the `/committing-git-changes` skill when making a git commit.
 
 # Backlog
