@@ -54,6 +54,14 @@ When a comment is necessary, follow these rules.
 
 You **MUST** use the `/committing-git-changes` skill when making a git commit.
 
+# Public Repositories
+
+When the repository is public, write commit messages and PRs for third-party readers. Leave out anything they can't access or understand.
+
+- Don't include links to claude.ai (e.g. project thread links, session links, `Claude-Session:` lines) in commit messages or PR descriptions.
+- Don't include a "Requested by ..." line in PR descriptions.
+- Write PR titles and descriptions in English.
+
 # Backlog
 
 Use the Backlog MCP Server when fetching information from the `*.backlog.(jp|com)` domain.
